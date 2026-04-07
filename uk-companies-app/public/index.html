@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Companies Intelligence Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Panel -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-building-shield"></i>
+                <h2>CorpIntel</h2>
+                <p>UK Data Explorer</p>
+            </div>
+            <div class="settings">
+                <h3><i class="fa-solid fa-gear"></i> Configuration</h3>
+                <div class="input-group">
+                    <label for="apiKey">Companies House API Key</label>
+                    <input type="password" id="apiKey" placeholder="Enter API Key (Optional)">
+                    <small>Leave blank to use mock dataset</small>
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-circle-info"></i>
+                <p>Access real-time intelligence on UK businesses. Ensure you have the proper legal compliance for data processing as outlined in your research.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Panel -->
+        <main class="main-content">
+            <header>
+                <h1>Business Intelligence Search</h1>
+                <p>Search for any UK company to fetch registered details, status, and compliance info.</p>
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search by company name or number... (Try 'Tesco' or 'BP')">
+                    <button id="searchBtn">Search Data <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </header>
+
+            <section class="results-area">
+                <div id="loader" class="loader hidden">
+                    <div class="spinner"></div>
+                    <p>Fetching company intelligence...</p>
+                </div>
+                
+                <div id="errorMsg" class="message error hidden"></div>
+                <div id="statusMsg" class="message info hidden"></div>
+                
+                <div id="resultsGrid" class="results-grid">
+                    <!-- Results will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script references -->
+    <script src="js/app.js"></script>
+</body>
+</html>
